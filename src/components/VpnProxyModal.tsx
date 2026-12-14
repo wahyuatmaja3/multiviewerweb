@@ -154,14 +154,16 @@ export function VpnProxyModal({
               <div className="space-y-3">
                 <div className="rounded-lg border border-slate-800 bg-[#080c14] p-3 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-slate-200">Import Proxy Pool (HTTP / SOCKS5)</span>
+                    <span className="font-semibold text-slate-200">
+                      Import Residential / ISP Proxy Pool (HTTP / SOCKS5)
+                    </span>
                     <select
                       value={defaultProto}
                       onChange={(e) => setDefaultProto(e.target.value as ProxyProtocol)}
                       className="h-7 rounded border border-slate-700 bg-slate-900 px-2 text-xs text-slate-200"
                     >
-                      <option value="socks5">Default: SOCKS5</option>
                       <option value="http">Default: HTTP</option>
+                      <option value="socks5">Default: SOCKS5</option>
                       <option value="https">Default: HTTPS</option>
                     </select>
                   </div>
@@ -170,7 +172,7 @@ export function VpnProxyModal({
                     onChange={(e) => setBulkText(e.target.value)}
                     rows={6}
                     placeholder={
-                      'Satu proxy per baris:\nsocks5://user:pass@127.0.0.1:1080 # Node SG\nhttp://192.168.1.10:8080 # Proxy Lokal\n10.0.0.5:1080:user:pass'
+                      'Satu proxy residential per baris:\nhttp://user:pass@gate.provider.com:7777 # Residential US\nsocks5://user:pass@127.0.0.1:1080 # Node SG\n10.0.0.5:8080:user:pass'
                     }
                     className="w-full rounded border border-slate-700 bg-slate-950 p-2 font-mono text-[11px] text-slate-200 placeholder-slate-600 focus:border-cyan-500 focus:outline-none"
                   />

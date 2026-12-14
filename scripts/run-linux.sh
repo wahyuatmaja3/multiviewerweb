@@ -53,6 +53,18 @@ fi
 
 echo "[GeoPulse] Launching GeoPulse Multiviewer..."
 if [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; then
+  # Auto-detect running X11/VNC display socket (e.g., :1 from tigervnc)
+  for sock in /tmp/.X11-unix/X*; do
+    if [ -S "$sock" ]; then
+      disp_num="${sock#/tmp/.X11-unix/X}"
+      export DISPLAY=":$disp_num"
+      echo "[GeoPulse] Auto-detected active X11/VNC display: DISPLAY=$DISPLAY"
+      break
+    fi
+  done
+fi
+
+if [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; then
   if command -v xvfb-run >/dev/null 2>&1; then
     echo "[GeoPulse] No DISPLAY detected; running under xvfb-run (1920x1080x24)..."
     exec xvfb-run -a -s "-screen 0 1920x1080x24" npx electron . "${EXTRA_FLAGS[@]}"

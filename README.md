@@ -32,7 +32,7 @@ Aplikasi multiviewer berbasis **Electron + React + TypeScript + Leaflet** yang t
 - Library sistem standar Electron di Linux (Ubuntu/Debian):
   ```bash
   sudo apt update
-  sudo apt install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+  sudo apt install -y libgtk-3-0 libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libxshmfence1 libpango-1.0-0 libcairo2 libasound2t64
   ```
   *(Pada Ubuntu 22.04 atau lebih lama, gunakan `libasound2` sebagai pengganti `libasound2t64`.)*
 

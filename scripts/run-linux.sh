@@ -52,4 +52,14 @@ if [ "${ELECTRON_NO_SANDBOX:-0}" = "1" ] || [ ! -u "node_modules/electron/dist/c
 fi
 
 echo "[GeoPulse] Launching GeoPulse Multiviewer..."
+if [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; then
+  if command -v xvfb-run >/dev/null 2>&1; then
+    echo "[GeoPulse] No DISPLAY detected; running under xvfb-run..."
+    exec xvfb-run -a npx electron . "${EXTRA_FLAGS[@]}"
+  fi
+  echo "[GeoPulse] WARNING: DISPLAY/WAYLAND_DISPLAY tidak terdeteksi."
+  echo "  Jika menjalankan di VPS/SSH tanpa GUI, gunakan X11 forwarding, VNC/RDP, atau install xvfb:"
+  echo "    sudo apt install -y xvfb"
+fi
+
 exec npx electron . "${EXTRA_FLAGS[@]}"

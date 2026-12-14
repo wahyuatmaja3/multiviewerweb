@@ -1,0 +1,34 @@
+appId: com.geopulse.multiviewer
+productName: GeoPulse Multiviewer
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+linux:
+  target:
+    - AppImage
+    - deb
+    - tar.gz
+  category: Network
+  executableName: geopulse-multiviewer
+  synopsis: Multi-pane web viewer with auto-reload, map GPS spoofing, proxy & VPN rotation
+  description: >
+    Linux desktop multiviewer inspired by stream-multiview and Tiktok-Multiviewer.
+    Supports isolated web sessions, auto-reload with jitter, interactive map location
+    spoofing, per-pane HTTP/SOCKS5 proxies, and Linux VPN rotation.
+deb:
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libuuid1
+    - libsecret-1-0
+win:
+  target:
+    - portable

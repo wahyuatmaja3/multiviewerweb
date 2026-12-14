@@ -110,7 +110,9 @@ export function parseBulkProxies(rawText: string, defaultProtocol: ProxyProtocol
           scheme === 'socks5' || scheme === 'socks4' || scheme === 'http' || scheme === 'https'
             ? scheme
             : defaultProtocol;
-        const port = Number(u.port);
+        const defaultPortForScheme =
+          protocol === 'https' ? 443 : protocol === 'http' ? 80 : 1080;
+        const port = u.port ? Number(u.port) : defaultPortForScheme;
         if (!u.hostname || !Number.isFinite(port) || port <= 0) continue;
         results.push({
           id: `proxy-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 7)}`,

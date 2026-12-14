@@ -63,13 +63,14 @@ describe('rotator', () => {
       [
         '# comment',
         'socks5://alice:secret@127.0.0.1:1080 # SG Tunnel',
+        'http://user1:pass1@p.webshare.io:80/',
         '10.0.0.2:8080:bob:pw',
         '192.168.1.5:3128',
       ].join('\n'),
       'http'
     );
 
-    expect(nodes).toHaveLength(3);
+    expect(nodes).toHaveLength(4);
     expect(nodes[0]).toMatchObject({
       protocol: 'socks5',
       host: '127.0.0.1',
@@ -79,6 +80,13 @@ describe('rotator', () => {
       label: 'SG Tunnel',
     });
     expect(nodes[1]).toMatchObject({
+      protocol: 'http',
+      host: 'p.webshare.io',
+      port: 80,
+      username: 'user1',
+      password: 'pass1',
+    });
+    expect(nodes[2]).toMatchObject({
       protocol: 'http',
       host: '10.0.0.2',
       port: 8080,

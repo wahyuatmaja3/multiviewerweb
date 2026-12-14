@@ -933,6 +933,17 @@ export default function App() {
               })),
             }))
           }
+          onClearAllProxies={() =>
+            setState((prev) => ({
+              ...prev,
+              proxies: [],
+              panes: prev.panes.map((p) => ({
+                ...p,
+                activeProxyId: null,
+                proxyPoolIds: [],
+              })),
+            }))
+          }
           onAssignProxyToPane={(paneId, proxyId) =>
             setState((prev) => ({
               ...prev,

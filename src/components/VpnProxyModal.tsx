@@ -34,6 +34,7 @@ interface VpnProxyModalProps {
   ipLoading: boolean;
   onAddProxies: (nodes: ProxyNode[]) => void;
   onDeleteProxy: (id: string) => void;
+  onClearAllProxies: () => void;
   onAssignProxyToPane: (paneId: string, proxyId: string | null) => void;
   onAssignProxyPoolToAll: () => void;
   onUpdateVpnSettings: (updater: (prev: VpnSettings) => VpnSettings) => void;
@@ -56,6 +57,7 @@ export function VpnProxyModal({
   ipLoading,
   onAddProxies,
   onDeleteProxy,
+  onClearAllProxies,
   onAssignProxyToPane,
   onAssignProxyPoolToAll,
   onUpdateVpnSettings,
@@ -70,6 +72,7 @@ export function VpnProxyModal({
   const [bulkText, setBulkText] = useState('');
   const [defaultProto, setDefaultProto] = useState<ProxyProtocol>('socks5');
   const [targetPaneId, setTargetPaneId] = useState(panes[0]?.id ?? '');
+  const [confirmClearProxies, setConfirmClearProxies] = useState(false);
 
   // New VPN Profile Form
   const [vpnLabel, setVpnLabel] = useState('');
@@ -231,6 +234,29 @@ export function VpnProxyModal({
                       className="rounded bg-slate-800 px-2 py-1 text-[11px] text-slate-300 hover:bg-slate-700 cursor-pointer"
                     >
                       Set Direct
+                    </button>
+                  )}
+                  {proxies.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!confirmClearProxies) {
+                          setConfirmClearProxies(true);
+                          setTimeout(() => setConfirmClearProxies(false), 3500);
+                          return;
+                        }
+                        onClearAllProxies();
+                        setConfirmClearProxies(false);
+                      }}
+                      className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium cursor-pointer ${
+                        confirmClearProxies
+                          ? 'bg-rose-600 text-white hover:bg-rose-500'
+                          : 'border border-rose-500/40 bg-rose-500/15 text-rose-300 hover:bg-rose-500/25'
+                      }`}
+                      title="Hapus semua proxy dari pool"
+                    >
+                      <Trash2 className="h-3 w-3" />
+                      {confirmClearProxies ? 'Klik lagi: Hapus Semua!' : `Delete All (${proxies.length})`}
                     </button>
                   )}
                 </div>

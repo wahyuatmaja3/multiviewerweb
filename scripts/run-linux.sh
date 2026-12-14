@@ -54,12 +54,19 @@ fi
 echo "[GeoPulse] Launching GeoPulse Multiviewer..."
 if [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; then
   if command -v xvfb-run >/dev/null 2>&1; then
-    echo "[GeoPulse] No DISPLAY detected; running under xvfb-run..."
-    exec xvfb-run -a npx electron . "${EXTRA_FLAGS[@]}"
+    echo "[GeoPulse] No DISPLAY detected; running under xvfb-run (1920x1080x24)..."
+    exec xvfb-run -a -s "-screen 0 1920x1080x24" npx electron . "${EXTRA_FLAGS[@]}"
   fi
-  echo "[GeoPulse] WARNING: DISPLAY/WAYLAND_DISPLAY tidak terdeteksi."
-  echo "  Jika menjalankan di VPS/SSH tanpa GUI, gunakan X11 forwarding, VNC/RDP, atau install xvfb:"
-  echo "    sudo apt install -y xvfb"
+  echo "[GeoPulse] ERROR: DISPLAY/WAYLAND_DISPLAY tidak ditemukan (Anda berada di sesi SSH/VPS tanpa desktop GUI)."
+  echo ""
+  echo "Pilih salah satu cara berikut:"
+  echo "  1. Jalankan headless (virtual display):"
+  echo "     sudo apt install -y xvfb"
+  echo "     ./scripts/run-linux.sh"
+  echo ""
+  echo "  2. Jalankan dengan tampilan visual via VNC / RDP / SSH -X:"
+  echo "     - Hubungkan ke VPS lewat VNC/RDP atau 'ssh -X', lalu jalankan ./scripts/run-linux.sh"
+  exit 1
 fi
 
 exec npx electron . "${EXTRA_FLAGS[@]}"
